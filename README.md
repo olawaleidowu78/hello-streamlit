@@ -48,7 +48,38 @@ if st.button("Generate AI Response"):
             except Exception as e:
                 st.error(f"An error occurred: {e}")
     else:
-        st.warning("Please paste a review first!")
+        st.warning("Please paste a review first!")from st_copy_to_clipboard import st_copy_to_clipboard
+
+# ... (rest of your code above stays the same)
+
+if st.button("Generate AI Response"):
+    if review_text:
+        with st.spinner('Thinking...'):
+            try:
+                completion = client.chat.completions.create(
+                    model="llama3-8b-8192",
+                    messages=[
+                        {"role": "system", "content": f"You are a business assistant. Write a {tone} response."},
+                        {"role": "user", "content": review_text}
+                    ],
+                )
+                
+                # Capture the response in a variable
+                ai_response = completion.choices[0].message.content
+                
+                st.success("Generated Response:")
+                
+                # Display the text clearly
+                st.write(ai_response)
+                
+                # Add the custom Copy Button
+                st_copy_to_clipboard(ai_response)
+                
+                st.balloons()
+                
+            except Exception as e:
+                st.error(f"Error: {e}")
+
 
 ```
 ### Two Final Reminders for Success:
@@ -56,6 +87,10 @@ if st.button("Generate AI Response"):
    ```text
    streamlit
    groq
+streamlit
+groq
+st-copy-to-clipboard
+
    
    ```
  2. **The "Secret" Key:** On your Streamlit dashboard, go to **Settings > Secrets** and paste your key:
